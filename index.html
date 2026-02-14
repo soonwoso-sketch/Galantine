@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Will You Be My Galentine?</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ffd6e8;
+  --lav:#e6d6ff;
+  --cream:#fff8f0;
+  --accent:#ff7eb9;
+  --text:#5a4a5f;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{
+  overflow:hidden;
+  background:linear-gradient(135deg,var(--pink),var(--lav),var(--cream));
+  color:var(--text);
+}
+
+section{
+  height:100vh;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  position:absolute;
+  top:0;
+  left:0;
+  transition:transform 0.8s ease, opacity 0.8s ease;
+}
+
+.hidden{
+  transform:translateX(100%);
+  opacity:0;
+  pointer-events:none;
+}
+
+h1{
+  font-size:2rem;
+  margin-bottom:15px;
+  animation:fadeIn 1.5s ease;
+}
+
+p{
+  max-width:320px;
+  font-size:0.95rem;
+  margin-bottom:20px;
+  animation:fadeIn 2s ease;
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:var(--accent);
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  transition:0.3s ease;
+  margin:10px;
+}
+
+button:hover{
+  transform:scale(1.05);
+}
+
+.next-btn{
+  background:#cfa6ff;
+}
+
+.big-yes{
+  font-size:1.2rem;
+  padding:15px 35px;
+  background:#ff4fa3;
+}
+
+.no-btn{
+  background:#ccc;
+  cursor:not-allowed;
+  position:relative;
+}
+
+.no-btn:hover::after{
+  content:"Error. Wrong choice.";
+  position:absolute;
+  top:-35px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:0.7rem;
+  background:#fff;
+  padding:5px 10px;
+  border-radius:10px;
+}
+
+.icon{
+  font-size:1.3rem;
+  margin-right:6px;
+}
+
+.fade{
+  animation:fadeIn 1.5s ease;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(15px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  font-size:16px;
+  animation:float 8s linear infinite;
+  opacity:0.6;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh) scale(0.8);}
+  100%{transform:translateY(-10vh) scale(1.2);}
+}
+
+/* Music Control */
+.music-control{
+  position:fixed;
+  top:15px;
+  right:15px;
+  background:rgba(255,255,255,0.7);
+  padding:8px;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+/* Confetti Canvas */
+#confetti{
+  position:fixed;
+  top:0;
+  left:0;
+  pointer-events:none;
+}
+
+@media(max-width:500px){
+  h1{font-size:1.7rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- Floating Hearts -->
+<script>
+for(let i=0;i<20;i++){
+  const heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💗";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(5+Math.random()*5)+"s";
+  document.body.appendChild(heart);
+}
+</script>
+
+<!-- Music -->
+<audio id="bg-music" autoplay loop volume="0.2">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4bde3a6c1c.mp3?filename=soft-piano-110624.mp3" type="audio/mp3">
+</audio>
+<div class="music-control" onclick="toggleMusic()">🔊</div>
+
+<!-- Sections -->
+<section id="section1">
+  <h1>Will You Be My Galentine?</h1>
+  <p>For the girl who makes my life chaotic, loud, and full of love.</p>
+  <button class="next-btn" onclick="nextSection(2)">Next →</button>
+</section>
+
+<section id="section2" class="hidden">
+  <h1>Why I Love Our Friendship</h1>
+  <p class="fade"><span class="icon">✨</span><b>Chaotic Laugh</b><br>Our chaotic laugh that makes everyone stare but we don’t care.</p>
+  <p class="fade"><span class="icon">🌙</span><b>Late Night Talks</b><br>The late night talks where we solve life, cry, overthink, and still end up laughing.</p>
+  <p class="fade"><span class="icon">💖</span><b>My Love</b><br>My love for you isn’t loud, but it’s forever.</p>
+  <p class="fade"><span class="icon">⭐</span><b>Always Supportive</b><br>You support my dreams, my drama, and my delusions without judgment.</p>
+  <button class="next-btn" onclick="nextSection(3)">Next →</button>
+</section>
+
+<section id="section3" class="hidden">
+  <h1>So… will you be my Galentine?</h1>
+  <button class="big-yes" onclick="celebrate()">Yes, obviously 💕</button>
+  <button class="no-btn" disabled>No</button>
+  <p id="yayMessage" style="margin-top:15px;font-weight:600;"></p>
+</section>
+
+<canvas id="confetti"></canvas>
+
+<script>
+function nextSection(num){
+  document.querySelectorAll("section").forEach(sec=>sec.classList.add("hidden"));
+  document.getElementById("section"+num).classList.remove("hidden");
+}
+
+function toggleMusic(){
+  const music=document.getElementById("bg-music");
+  const control=document.querySelector(".music-control");
+  if(music.paused){
+    music.play();
+    control.innerHTML="🔊";
+  }else{
+    music.pause();
+    control.innerHTML="🔇";
+  }
+}
+
+function celebrate(){
+  document.getElementById("yayMessage").innerText="Yayyy! You’re stuck with me forever.";
+  startConfetti();
+}
+
+/* Simple Confetti */
+function startConfetti(){
+  const canvas=document.getElementById("confetti");
+  const ctx=canvas.getContext("2d");
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+
+  let pieces=[];
+  for(let i=0;i<150;i++){
+    pieces.push({
+      x:Math.random()*canvas.width,
+      y:Math.random()*canvas.height,
+      r:Math.random()*6+2,
+      d:Math.random()*100
+    });
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#ff4fa3";
+    pieces.forEach(p=>{
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fill();
+    });
+    update();
+  }
+
+  function update(){
+    pieces.forEach(p=>{
+      p.y+=2;
+      if(p.y>canvas.height){
+        p.y=0;
+        p.x=Math.random()*canvas.width;
+      }
+    });
+  }
+
+  setInterval(draw,20);
+}
+</script>
+
+</body>
+</html>
